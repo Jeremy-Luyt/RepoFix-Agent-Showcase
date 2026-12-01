@@ -1,0 +1,43 @@
+{
+  "case_id": "case_07",
+  "arm": "direct",
+  "elapsed_seconds": 1.1689,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 393,
+        "completion_tokens": 111,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 265
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.1677
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"按 README 约定，必须同时满足 active 和（admin 或 owner）才允许访问。当前表达式 `active and admin or owner` 因 and 优先级高于 or，等价于 `(active and admin) or owner`：当 active=False 且 owner=True 时错误返回 True，且 active=False 时 admin 分支也未被正确阻断。应改为 `active and (admin or owner)`。\"}], \"limitations\": []}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "按 README 约定，必须同时满足 active 和（admin 或 owner）才允许访问。当前表达式 `active and admin or owner` 因 and 优先级高于 or，等价于 `(active and admin) or owner`：当 active=False 且 owner=True 时错误返回 True，且 active=False 时 admin 分支也未被正确阻断。应改为 `active and (admin or owner)`。"
+      }
+    ],
+    "limitations": []
+  }
+}

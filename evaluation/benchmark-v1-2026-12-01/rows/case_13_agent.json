@@ -1,0 +1,99 @@
+{
+  "case_id": "case_13",
+  "arm": "agent",
+  "elapsed_seconds": 3.0405,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 41,
+        "total_tokens": 997,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.627
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 67,
+        "total_tokens": 1134,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 171
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.4953
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 200,
+        "total_tokens": 1538,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 314
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.9094
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"触发输入：带数值时区偏移的 ISO 时间，如 \\\"2024-01-01T05:00:00+08:00\\\"。read 规定应返回 UTC 小时（此处应为 21），但代码用 replace(tzinfo=utc) 直接把时区改成 UTC，丢弃了原偏移，返回 5。应先识别原偏移，再用 astimezone(timezone.utc) 换算；或让 fromisoformat 解析出的偏移生效后转换。\"}], \"limitations\": [\"未执行代码或测试，上述缺陷依据 Python 文档中 fromisoformat 能解析数值偏移、replace 只改时区不换算时间的语义推断，未实测验证。\", \"README 只有 3 行，未说明无偏移或 'Z'、日期时间格式非法等输入的处理约定，因此未报告这些情形。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_lKxwMfHGOPYMfFk5JM6m1530",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_8Ar3ay3nbLybIWRYMvpi7946",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_mGVZ11x24X27dIyWDHBa2199",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "触发输入：带数值时区偏移的 ISO 时间，如 \"2024-01-01T05:00:00+08:00\"。read 规定应返回 UTC 小时（此处应为 21），但代码用 replace(tzinfo=utc) 直接把时区改成 UTC，丢弃了原偏移，返回 5。应先识别原偏移，再用 astimezone(timezone.utc) 换算；或让 fromisoformat 解析出的偏移生效后转换。"
+      }
+    ],
+    "limitations": [
+      "未执行代码或测试，上述缺陷依据 Python 文档中 fromisoformat 能解析数值偏移、replace 只改时区不换算时间的语义推断，未实测验证。",
+      "README 只有 3 行，未说明无偏移或 'Z'、日期时间格式非法等输入的处理约定，因此未报告这些情形。"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "case_06",
+  "arm": "direct",
+  "elapsed_seconds": 0.7581,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 92,
+        "total_tokens": 498,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 278
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.7568
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"输入重复字符串（如 [\\\"a\\\",\\\"a\\\"]）时返回 {\\\"a\\\":1}，而非 README 约定的事件精确计数 {\\\"a\\\":2}；原因：每项恒赋 1 而非累加。修复为 result[item] = result.get(item, 0) + 1。\"}], \"limitations\": []}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "输入重复字符串（如 [\"a\",\"a\"]）时返回 {\"a\":1}，而非 README 约定的事件精确计数 {\"a\":2}；原因：每项恒赋 1 而非累加。修复为 result[item] = result.get(item, 0) + 1。"
+      }
+    ],
+    "limitations": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_sha256": "7941b2db66808c0fdf71adaa3fa1c75ce4168bfada3fcb402b1f78bf884e7033",
+  "protocol_sha256": "132d4b6c71565680d3cb352982e17c35ec4ca9f8e03ef068ce5e563a32204a6b",
+  "model": "deepseek-flash",
+  "max_rounds": 6,
+  "max_tool_calls": 12,
+  "max_requests": 192,
+  "max_tokens": 400000,
+  "workers": 2,
+  "integrity": {
+    "status": "PASS-WITH-LIMITATIONS",
+    "cases": 24,
+    "defective": 18,
+    "clean": 6,
+    "limitations": [
+      "synthetic development data",
+      "correlated bug families",
+      "one sample per arm",
+      "not held-out independent data"
+    ]
+  },
+  "task": "依据 README 中明确的输入范围和行为约定，找出 module.py 中可复现的实际缺陷。\n不要报告风格、类型扩展、猜测性问题；无缺陷则 findings 为空。不得执行代码、测试或修改文件。\n最终仅返回 JSON 对象（不要 Markdown 标题），格式：\n{\"findings\":[{\"path\":\"module.py\",\"line\":整数,\"description\":\"中文简述触发输入、错误行为、原因和修复；最多200字\"}],\"limitations\":[]}\n行号必须引用导致缺陷的准确代码行；只有缺陷本身位于默认参数等定义处时才引用定义行。",
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/"
+}

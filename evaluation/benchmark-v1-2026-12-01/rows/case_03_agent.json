@@ -1,0 +1,99 @@
+{
+  "case_id": "case_03",
+  "arm": "agent",
+  "elapsed_seconds": 2.9732,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 43,
+        "total_tokens": 999,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5591
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 67,
+        "total_tokens": 1134,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 171
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.9251
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1334,
+        "completion_tokens": 176,
+        "total_tokens": 1510,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 310
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.4818
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 3, \"description\": \"输入 items=[target,...] 且目标位于下标 0 时，index=0 为假值，`index if index else -1` 返回 -1，违反 README「Index 0 is valid，返回首个匹配下标」。修复：改为 `return index`（或 `return index if index is not None else -1`），保留第2行的 -1 缺省值即可。\"}], \"limitations\": [\"仅读取 README.md 与 module.py，未执行任何代码或测试，结论基于静态阅读；module.py 与 README.md 均未被截断。\", \"未验证 items.index 在 items 为非列表类型（如生成器）时的行为，README 未约定输入类型，故未报告。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_8nvWnd4pfBOA7EL30jOG5262",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_uXcTIADpMM50Km3W6yFD8523",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_Gs2Akd6K3ssgpu6IY2XS0481",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 3,
+        "description": "输入 items=[target,...] 且目标位于下标 0 时，index=0 为假值，`index if index else -1` 返回 -1，违反 README「Index 0 is valid，返回首个匹配下标」。修复：改为 `return index`（或 `return index if index is not None else -1`），保留第2行的 -1 缺省值即可。"
+      }
+    ],
+    "limitations": [
+      "仅读取 README.md 与 module.py，未执行任何代码或测试，结论基于静态阅读；module.py 与 README.md 均未被截断。",
+      "未验证 items.index 在 items 为非列表类型（如生成器）时的行为，README 未约定输入类型，故未报告。"
+    ]
+  }
+}

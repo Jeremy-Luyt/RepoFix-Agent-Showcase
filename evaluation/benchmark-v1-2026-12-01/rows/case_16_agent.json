@@ -1,0 +1,98 @@
+{
+  "case_id": "case_16",
+  "arm": "agent",
+  "elapsed_seconds": 2.2393,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 50,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5478
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1074,
+        "completion_tokens": 67,
+        "total_tokens": 1141,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 178
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6189
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1328,
+        "completion_tokens": 110,
+        "total_tokens": 1438,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 304
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.0654
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"约定 now 等于 expires 时即视为过期（now >= expires），但代码用 now > expires。输入 now=expires（数值时间戳，如 100, 100）时返回 False，与约定不符。修复：改为 return now >= expires。\"}], \"limitations\": [\"仅读取了 README.md 与 module.py 两个文件，仓库无其他文件；未执行代码或测试，结论基于静态阅读推断。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_92xSGvTDDIYGHMVESivI7823",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_DLY0y1YvU7wR6qVqgF3O9945",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_o62yMlWbb2SUQXmfcA0a0144",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "约定 now 等于 expires 时即视为过期（now >= expires），但代码用 now > expires。输入 now=expires（数值时间戳，如 100, 100）时返回 False，与约定不符。修复：改为 return now >= expires。"
+      }
+    ],
+    "limitations": [
+      "仅读取了 README.md 与 module.py 两个文件，仓库无其他文件；未执行代码或测试，结论基于静态阅读推断。"
+    ]
+  }
+}

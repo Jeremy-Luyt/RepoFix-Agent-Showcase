@@ -1,0 +1,99 @@
+{
+  "case_id": "case_09",
+  "arm": "agent",
+  "elapsed_seconds": 4.912,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 42,
+        "total_tokens": 998,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.2441
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 67,
+        "total_tokens": 1134,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 171
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 2.3158
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1322,
+        "completion_tokens": 154,
+        "total_tokens": 1476,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 426
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.3448
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"当 rows>=2 时，matrix(2,3) 返回的行对象是同一个可变列表（[[0]*cols]*rows 只复制引用），修改 m[0][0]=1 会使 m[1][0] 也变为 1，违反 README 的“每行独立可变、改一行不影响另一行”约定。修复：改为 [[0]*cols for _ in range(rows)]。\"}], \"limitations\": [\"未执行代码或测试，缺陷依据 Python 列表乘法语义与 README 约定静态推断\", \"仅存在 README.md 与 module.py 两个文件，未验证其他调用方或测试\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_hap7F5MrA0kXxGMOMBTV5597",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_RQlH7gu50WPCzw9o86mh6874",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_z7qIwJzTPywDsTsO8nEa6152",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "当 rows>=2 时，matrix(2,3) 返回的行对象是同一个可变列表（[[0]*cols]*rows 只复制引用），修改 m[0][0]=1 会使 m[1][0] 也变为 1，违反 README 的“每行独立可变、改一行不影响另一行”约定。修复：改为 [[0]*cols for _ in range(rows)]。"
+      }
+    ],
+    "limitations": [
+      "未执行代码或测试，缺陷依据 Python 列表乘法语义与 README 约定静态推断",
+      "仅存在 README.md 与 module.py 两个文件，未验证其他调用方或测试"
+    ]
+  }
+}

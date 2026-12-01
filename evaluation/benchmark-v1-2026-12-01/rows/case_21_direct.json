@@ -1,0 +1,40 @@
+{
+  "case_id": "case_21",
+  "arm": "direct",
+  "elapsed_seconds": 1.2223,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 428,
+        "completion_tokens": 121,
+        "total_tokens": 549,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 300
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.2211
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"module.py 第1行未在函数体内显式检查输入是否为字符串：非字符串输入（如 None、整数）会在第2行调用 .strip() 时抛出 AttributeError，而不是抛出 ValueError。但 README 的约定输入范围是“字符串”，因此对非字符串输入的行为不在约定范围内，所以不将其作为可复现缺陷。\", \"README 未规定 value 为空字符串以外的边界情况；对 ' TRUE '、'F alse' 等输入的行为符合约定，未发现缺陷。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "module.py 第1行未在函数体内显式检查输入是否为字符串：非字符串输入（如 None、整数）会在第2行调用 .strip() 时抛出 AttributeError，而不是抛出 ValueError。但 README 的约定输入范围是“字符串”，因此对非字符串输入的行为不在约定范围内，所以不将其作为可复现缺陷。",
+      "README 未规定 value 为空字符串以外的边界情况；对 ' TRUE '、'F alse' 等输入的行为符合约定，未发现缺陷。"
+    ]
+  }
+}

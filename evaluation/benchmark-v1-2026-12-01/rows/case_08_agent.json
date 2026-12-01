@@ -1,0 +1,105 @@
+{
+  "case_id": "case_08",
+  "arm": "agent",
+  "elapsed_seconds": 3.6819,
+  "status": "completed",
+  "tool_calls": 4,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 92,
+        "total_tokens": 1048,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.2546
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1180,
+        "completion_tokens": 67,
+        "total_tokens": 1247,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 284
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8663
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1420,
+        "completion_tokens": 184,
+        "total_tokens": 1604,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 268
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.5529
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"约定为仅接受字符串 true/false（忽略大小写）并解析为布尔值。实际 bool(value) 对任意非空字符串返回 True，例如 parse_flag(\\\"false\\\") 返回 True、parse_flag(\\\"no\\\") 返回 True，与契约不符；空字符串返回 False 也属无效输入。应校验 value.lower() 属于 {true,false}，非法输入抛 ValueError。\"}], \"limitations\": [\"仅存在 README.md 与 module.py 两个文件，未发现测试文件，因此无法通过测试佐证；未执行任何代码或测试，结论基于静态阅读。\", \"README 未规定非法输入（如 \\\"yes\\\"、空串、非字符串）的具体处理方式，非法输入的抛出方式（ValueError）属于建议性推断。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 4,
+    "events": [
+      {
+        "tool_call_id": "call_00_K0GWioEhP2u5Kr1VecaF8583",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_WNorLXE5HnbHN9mCOGbF1911",
+        "tool": "search_text",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_cRRfmyOV20A2KTQiJcXi0802",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_2OEq28IvBjbJaRwEmkr59689",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "约定为仅接受字符串 true/false（忽略大小写）并解析为布尔值。实际 bool(value) 对任意非空字符串返回 True，例如 parse_flag(\"false\") 返回 True、parse_flag(\"no\") 返回 True，与契约不符；空字符串返回 False 也属无效输入。应校验 value.lower() 属于 {true,false}，非法输入抛 ValueError。"
+      }
+    ],
+    "limitations": [
+      "仅存在 README.md 与 module.py 两个文件，未发现测试文件，因此无法通过测试佐证；未执行任何代码或测试，结论基于静态阅读。",
+      "README 未规定非法输入（如 \"yes\"、空串、非字符串）的具体处理方式，非法输入的抛出方式（ValueError）属于建议性推断。"
+    ]
+  }
+}

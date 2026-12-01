@@ -1,0 +1,105 @@
+{
+  "case_id": "case_23",
+  "arm": "agent",
+  "elapsed_seconds": 3.6161,
+  "status": "completed",
+  "tool_calls": 4,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 61,
+        "total_tokens": 1017,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5955
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1152,
+        "completion_tokens": 67,
+        "total_tokens": 1219,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 256
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5346
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1463,
+        "completion_tokens": 235,
+        "total_tokens": 1698,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 439
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 2.4779
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"README 约定 fraction 为“分数串”（如 \\\"0.2\\\" 表示 20% 折扣）。当输入 discounted(\\\"100\\\", \\\"0.2\\\") 时，Decimal(fraction)=0.2 被直接当作减数，得到 99.80 而非预期的 80.00；当 fraction 为百分数字符串（如 \\\"20\\\"）时结果变成 -1900.00。原因：未按分数语义换算（需乘 100 或用 1 - 百分数/100）。修复：按 README 语义明确 fraction 含义并换算，例如 amount = Decimal(price) * (1 - Decimal(fraction)) 应改为按分数解释后的表达式，并补充边界用例。\"}], \"limitations\": [\"README 仅一行，未明确 fraction 的百分号写法（\\\"0.2\\\" 还是 \\\"20\\\"）与负数/超范围输入的约定，故仅报告与“分数”语义直接冲突的行为\", \"未执行代码或测试，结论基于静态阅读\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 4,
+    "events": [
+      {
+        "tool_call_id": "call_00_s2q2knJfoseEe20rMUTi0242",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_0e0L53FbgF0UGYmms9w94731",
+        "tool": "search_text",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_41snG1fOzcmVs4PvkhIU7855",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_4upFIgR8ed5phk69Dhvi6758",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "README 约定 fraction 为“分数串”（如 \"0.2\" 表示 20% 折扣）。当输入 discounted(\"100\", \"0.2\") 时，Decimal(fraction)=0.2 被直接当作减数，得到 99.80 而非预期的 80.00；当 fraction 为百分数字符串（如 \"20\"）时结果变成 -1900.00。原因：未按分数语义换算（需乘 100 或用 1 - 百分数/100）。修复：按 README 语义明确 fraction 含义并换算，例如 amount = Decimal(price) * (1 - Decimal(fraction)) 应改为按分数解释后的表达式，并补充边界用例。"
+      }
+    ],
+    "limitations": [
+      "README 仅一行，未明确 fraction 的百分号写法（\"0.2\" 还是 \"20\"）与负数/超范围输入的约定，故仅报告与“分数”语义直接冲突的行为",
+      "未执行代码或测试，结论基于静态阅读"
+    ]
+  }
+}

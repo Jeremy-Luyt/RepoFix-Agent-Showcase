@@ -1,0 +1,39 @@
+{
+  "case_id": "case_24",
+  "arm": "direct",
+  "elapsed_seconds": 0.9162,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 436,
+        "completion_tokens": 68,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 308
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.9149
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"README 仅约定输入为字符串并要求返回 user + \\\":\\\" + region，未说明缓存失效、可变字符串或并发等约束；按给定约定，module.py 的 lookup 对字符串输入会返回正确拼接结果，未发现可复现的实际缺陷。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "README 仅约定输入为字符串并要求返回 user + \":\" + region，未说明缓存失效、可变字符串或并发等约束；按给定约定，module.py 的 lookup 对字符串输入会返回正确拼接结果，未发现可复现的实际缺陷。"
+    ]
+  }
+}

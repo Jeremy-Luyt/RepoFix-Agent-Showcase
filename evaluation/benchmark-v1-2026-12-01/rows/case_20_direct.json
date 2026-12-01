@@ -1,0 +1,40 @@
+{
+  "case_id": "case_20",
+  "arm": "direct",
+  "elapsed_seconds": 0.9676,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 66,
+        "total_tokens": 467,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 273
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.9662
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"用户消息未附上 README.md 与 module.py 之外的测试或调用约束；只提供了 README 的行为契约（闭区间 [low, high]，且要求低值不大于高值）。\", \"未执行代码或测试，结论仅为静态对照。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "用户消息未附上 README.md 与 module.py 之外的测试或调用约束；只提供了 README 的行为契约（闭区间 [low, high]，且要求低值不大于高值）。",
+      "未执行代码或测试，结论仅为静态对照。"
+    ]
+  }
+}

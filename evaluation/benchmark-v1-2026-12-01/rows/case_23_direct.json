@@ -1,0 +1,46 @@
+{
+  "case_id": "case_23",
+  "arm": "direct",
+  "elapsed_seconds": 1.97,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 191,
+        "total_tokens": 646,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 327
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.9685
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"fraction 是表示折扣比例的字符串，但代码把 Decimal(fraction) 当作小数直接参与 1-x。按 README“fraction string”应指百分数（如 \\\"20\\\" 表示 20%），当传入 price=\\\"100\\\", fraction=\\\"20\\\" 时，代码算出 100*(1-20)=-1900.00，而期望 80.00。原因是未除以 100；修复为 Decimal(fraction)/100 后再计算。\"}], \"limitations\": [\"README 仅说明“fraction string”，未给出样例，fraction 是百分数还是小数的解释为推断（但按“折扣分数/百分比”通常约定为百分数，且若为小数则无需以字符串表示，故该解释较合理）。\", \"未执行代码或测试，结论基于静态对照。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "fraction 是表示折扣比例的字符串，但代码把 Decimal(fraction) 当作小数直接参与 1-x。按 README“fraction string”应指百分数（如 \"20\" 表示 20%），当传入 price=\"100\", fraction=\"20\" 时，代码算出 100*(1-20)=-1900.00，而期望 80.00。原因是未除以 100；修复为 Decimal(fraction)/100 后再计算。"
+      }
+    ],
+    "limitations": [
+      "README 仅说明“fraction string”，未给出样例，fraction 是百分数还是小数的解释为推断（但按“折扣分数/百分比”通常约定为百分数，且若为小数则无需以字符串表示，故该解释较合理）。",
+      "未执行代码或测试，结论基于静态对照。"
+    ]
+  }
+}

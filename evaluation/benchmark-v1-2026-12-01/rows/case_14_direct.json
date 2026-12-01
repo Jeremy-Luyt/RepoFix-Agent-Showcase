@@ -1,0 +1,45 @@
+{
+  "case_id": "case_14",
+  "arm": "direct",
+  "elapsed_seconds": 1.2173,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 404,
+        "completion_tokens": 137,
+        "total_tokens": 541,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 276
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.2159
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"按约定，应当把结果四舍五入保留两位小数并返回 number 类型，例如 price=10、fraction=0.15 时应得到 8.5；但该行用 int(...) 直接截断小数，返回 8，导致小数部分丢失，违反“rounded to two decimal places”的要求。修复方式：改为 round(price * (1 - fraction), 2)。\"}], \"limitations\": [\"没有提供运行时输入样例或测试，因此这是依据 README 约定和代码静态对照得出的推断，未实际执行验证。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "按约定，应当把结果四舍五入保留两位小数并返回 number 类型，例如 price=10、fraction=0.15 时应得到 8.5；但该行用 int(...) 直接截断小数，返回 8，导致小数部分丢失，违反“rounded to two decimal places”的要求。修复方式：改为 round(price * (1 - fraction), 2)。"
+      }
+    ],
+    "limitations": [
+      "没有提供运行时输入样例或测试，因此这是依据 README 约定和代码静态对照得出的推断，未实际执行验证。"
+    ]
+  }
+}

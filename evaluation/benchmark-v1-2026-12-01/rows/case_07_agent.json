@@ -1,0 +1,98 @@
+{
+  "case_id": "case_07",
+  "arm": "agent",
+  "elapsed_seconds": 2.3219,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 43,
+        "total_tokens": 999,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5222
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 67,
+        "total_tokens": 1134,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 171
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.7338
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1315,
+        "completion_tokens": 133,
+        "total_tokens": 1448,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 291
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.0599
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"触发输入：active=False、owner=True（账户未激活但有 owner 权限）。按 README 约定，访问需 active AND (admin OR owner)，应返回 False；但返回 active and admin or owner，运算符优先级使表达式被解析为 (active and admin) or owner，结果返回 True，权限校验被绕过。修复：改为 return active and (admin or owner)。\"}], \"limitations\": [\"README 仅两行，未说明输入类型或其他约定；未执行代码或测试，结论基于静态阅读与 Python 运算符优先级推断。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_cFpu0pq1e7fkzTapA3GF9692",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_GIYhaIESpwZ6F5oU8hdz4279",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_M8XNhQJ4xDNsLP8s3o7g5673",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "触发输入：active=False、owner=True（账户未激活但有 owner 权限）。按 README 约定，访问需 active AND (admin OR owner)，应返回 False；但返回 active and admin or owner，运算符优先级使表达式被解析为 (active and admin) or owner，结果返回 True，权限校验被绕过。修复：改为 return active and (admin or owner)。"
+      }
+    ],
+    "limitations": [
+      "README 仅两行，未说明输入类型或其他约定；未执行代码或测试，结论基于静态阅读与 Python 运算符优先级推断。"
+    ]
+  }
+}

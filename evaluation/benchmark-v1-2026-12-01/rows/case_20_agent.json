@@ -1,0 +1,94 @@
+{
+  "case_id": "case_20",
+  "arm": "agent",
+  "elapsed_seconds": 2.7177,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 33,
+        "total_tokens": 989,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8574
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1057,
+        "completion_tokens": 67,
+        "total_tokens": 1124,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 161
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6682
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1313,
+        "completion_tokens": 127,
+        "total_tokens": 1440,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 289
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.186
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"仓库中仅包含 README.md 和 module.py 两个文件，未提供测试用例或历史记录，无法验证 NaN 等特殊浮点输入下的行为；该情形不在 README 约定的输入范围内。\", \"README 明确约定 low <= high 且输入为数字，module.py 第 1-2 行的实现 max(low, min(high, value)) 在此范围内满足闭区间钳制语义（含边界等值情形），未发现可复现缺陷。\", \"仅做静态阅读，未执行代码或测试。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_2OFOauZxULIJftieE18P4441",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_SuoCQIc6SY7PnFECQ7Hn8039",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_M9qDHKbE3KWRx8PhOJ6D5454",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "仓库中仅包含 README.md 和 module.py 两个文件，未提供测试用例或历史记录，无法验证 NaN 等特殊浮点输入下的行为；该情形不在 README 约定的输入范围内。",
+      "README 明确约定 low <= high 且输入为数字，module.py 第 1-2 行的实现 max(low, min(high, value)) 在此范围内满足闭区间钳制语义（含边界等值情形），未发现可复现缺陷。",
+      "仅做静态阅读，未执行代码或测试。"
+    ]
+  }
+}

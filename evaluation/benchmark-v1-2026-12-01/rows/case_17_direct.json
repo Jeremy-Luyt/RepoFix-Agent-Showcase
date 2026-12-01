@@ -1,0 +1,47 @@
+{
+  "case_id": "case_17",
+  "arm": "direct",
+  "elapsed_seconds": 1.5998,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 403,
+        "completion_tokens": 193,
+        "total_tokens": 596,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 275
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.5987
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"触发输入：root=\\\"/data\\\"，candidate=\\\"/data2/file\\\"（按 README，输入均为规范绝对 POSIX 路径，candidate 与 root 共享前缀但并非后代）。错误行为：startswith 返回 True，把兄弟路径误判为 root 的后代。原因：纯字符串前缀比较未校验边界，未要求相同或下一个字符为“/”。修复：先规范化，再判断 candidate == root 或 candidate.startswith(root.rstrip(\\\"/\\\") + \\\"/\\\")。\"}], \"limitations\": [\"仅有 README.md 与 module.py，未提供测试或其他调用方，无法确认调用侧是否另有校验\", \"未执行代码或测试，结论为静态阅读推断\", \"README 未规定尾斜杠、非绝对路径等异常输入的处理，仅对规范输入作判断\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "触发输入：root=\"/data\"，candidate=\"/data2/file\"（按 README，输入均为规范绝对 POSIX 路径，candidate 与 root 共享前缀但并非后代）。错误行为：startswith 返回 True，把兄弟路径误判为 root 的后代。原因：纯字符串前缀比较未校验边界，未要求相同或下一个字符为“/”。修复：先规范化，再判断 candidate == root 或 candidate.startswith(root.rstrip(\"/\") + \"/\")。"
+      }
+    ],
+    "limitations": [
+      "仅有 README.md 与 module.py，未提供测试或其他调用方，无法确认调用侧是否另有校验",
+      "未执行代码或测试，结论为静态阅读推断",
+      "README 未规定尾斜杠、非绝对路径等异常输入的处理，仅对规范输入作判断"
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "case_id": "case_01",
+  "arm": "agent",
+  "elapsed_seconds": 4.2316,
+  "status": "completed",
+  "tool_calls": 4,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 76,
+        "total_tokens": 1032,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8225
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1174,
+        "completion_tokens": 67,
+        "total_tokens": 1241,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 150
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.946
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1438,
+        "completion_tokens": 272,
+        "total_tokens": 1710,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 286
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 2.4537
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"当 part 小于 total 时（例如 percentage(1, 4)），整数除法 part // total 会得到 0，因此返回 0，而按约定应保留小数比例并返回 25.0（或 25）。原因是使用整除并先乘 100，导致小数部分被截断；修复建议：改为 return part / total * 100（如需要百分比整数再另行四舍五入）。\"}, {\"path\": \"module.py\", \"line\": 4, \"description\": \"当 part 大于 total 时（例如 percentage(250, 100)），先做 // 再乘 100 得到 200，正确结果应为 250.0；非整倍比例同样失真（如 percentage(3, 2) 返回 100 而非 150）。原因同样是整除截断了比例；修复为 part / total * 100。\"}], \"limitations\": [\"未执行代码或测试，结论基于 README 第 3 行约定与 module.py 第 2–4 行的静态阅读推断。\", \"total=0 时返回 0 的行为与 README 约定一致，未列为缺陷；未覆盖负数和浮点输入的约定，未做评判。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 4,
+    "events": [
+      {
+        "tool_call_id": "call_00_413NpfGaFdtsk6SrO36a6892",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_8gb8Q1I4fqQnUOO0tvp75961",
+        "tool": "inspect_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_2FtJnmjx76mPIOP0jM4D3728",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_5878WP9ebKjdqRoYVI2x4470",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "当 part 小于 total 时（例如 percentage(1, 4)），整数除法 part // total 会得到 0，因此返回 0，而按约定应保留小数比例并返回 25.0（或 25）。原因是使用整除并先乘 100，导致小数部分被截断；修复建议：改为 return part / total * 100（如需要百分比整数再另行四舍五入）。"
+      },
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "当 part 大于 total 时（例如 percentage(250, 100)），先做 // 再乘 100 得到 200，正确结果应为 250.0；非整倍比例同样失真（如 percentage(3, 2) 返回 100 而非 150）。原因同样是整除截断了比例；修复为 part / total * 100。"
+      }
+    ],
+    "limitations": [
+      "未执行代码或测试，结论基于 README 第 3 行约定与 module.py 第 2–4 行的静态阅读推断。",
+      "total=0 时返回 0 的行为与 README 约定一致，未列为缺陷；未覆盖负数和浮点输入的约定，未做评判。"
+    ]
+  }
+}

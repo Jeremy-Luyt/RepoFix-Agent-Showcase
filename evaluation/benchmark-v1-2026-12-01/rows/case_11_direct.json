@@ -1,0 +1,46 @@
+{
+  "case_id": "case_11",
+  "arm": "direct",
+  "elapsed_seconds": 1.7477,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 407,
+        "completion_tokens": 150,
+        "total_tokens": 557,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 279
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.7465
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 3, \"description\": \"输入包含相邻或连续的负数/零时，例如 [1,-1,-2]，遍历中删除元素会导致后续负项被跳过（-2 未被检查），返回结果含非正数，违反“只返回正项”约定。应改为构造并返回新列表（如 [x for x in items if x > 0]），或在原地过滤时用 reversed/索引控制避免迭代跳过。\"}], \"limitations\": [\"未执行代码或测试，结论基于对 module.py 第 3 行的静态分析\", \"仅附有 README.md 与 module.py，未验证其他调用方或输入类型约束\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 3,
+        "description": "输入包含相邻或连续的负数/零时，例如 [1,-1,-2]，遍历中删除元素会导致后续负项被跳过（-2 未被检查），返回结果含非正数，违反“只返回正项”约定。应改为构造并返回新列表（如 [x for x in items if x > 0]），或在原地过滤时用 reversed/索引控制避免迭代跳过。"
+      }
+    ],
+    "limitations": [
+      "未执行代码或测试，结论基于对 module.py 第 3 行的静态分析",
+      "仅附有 README.md 与 module.py，未验证其他调用方或输入类型约束"
+    ]
+  }
+}

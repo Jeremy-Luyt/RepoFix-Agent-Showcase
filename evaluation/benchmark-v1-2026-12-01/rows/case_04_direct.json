@@ -1,0 +1,45 @@
+{
+  "case_id": "case_04",
+  "arm": "direct",
+  "elapsed_seconds": 0.984,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 397,
+        "completion_tokens": 106,
+        "total_tokens": 503,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 269
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.9806
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"README 约定返回包含两端点的子列表，但 items[start:end] 切片不包含 end。例如 section([10,20,30],0,1) 返回 [10]，丢失末尾元素 20。修复：改用 items[start:end+1]。\"}], \"limitations\": [\"未执行代码或测试，结论来自静态对照 README 与实现，示例结果为按 Python 切片语义推断。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "README 约定返回包含两端点的子列表，但 items[start:end] 切片不包含 end。例如 section([10,20,30],0,1) 返回 [10]，丢失末尾元素 20。修复：改用 items[start:end+1]。"
+      }
+    ],
+    "limitations": [
+      "未执行代码或测试，结论来自静态对照 README 与实现，示例结果为按 Python 切片语义推断。"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "case_id": "case_12",
+  "arm": "agent",
+  "elapsed_seconds": 2.5675,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 34,
+        "total_tokens": 990,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.4854
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1058,
+        "completion_tokens": 67,
+        "total_tokens": 1125,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 162
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5532
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1339,
+        "completion_tokens": 166,
+        "total_tokens": 1505,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 315
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.5213
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 3, \"description\": \"缓存键仅使用 user，未区分 region，违反“每个用户与区域分别缓存”的约定。可复现触发：lookup(\\\"alice\\\",\\\"cn\\\") 后再调用 lookup(\\\"alice\\\",\\\"us\\\")，第3行命中已有键，返回 \\\"alice:cn\\\"，而约定应为 \\\"alice:us\\\"。修复：以 (user, region) 复合键存储，例如 _cache[(user, region)] = f\\\"{user}:{region}\\\" 并按其读取。\"}], \"limitations\": [\"仅读取了 README.md 与 module.py；未执行代码或测试，缺陷判定基于静态推理与 README 的行为约定。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_zE4olnF72Ql5OSW15urG5314",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_KCfIMA3twUIR3pBMIPVk9810",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_bS7UwfarHyiPICvtn2us6592",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 3,
+        "description": "缓存键仅使用 user，未区分 region，违反“每个用户与区域分别缓存”的约定。可复现触发：lookup(\"alice\",\"cn\") 后再调用 lookup(\"alice\",\"us\")，第3行命中已有键，返回 \"alice:cn\"，而约定应为 \"alice:us\"。修复：以 (user, region) 复合键存储，例如 _cache[(user, region)] = f\"{user}:{region}\" 并按其读取。"
+      }
+    ],
+    "limitations": [
+      "仅读取了 README.md 与 module.py；未执行代码或测试，缺陷判定基于静态推理与 README 的行为约定。"
+    ]
+  }
+}

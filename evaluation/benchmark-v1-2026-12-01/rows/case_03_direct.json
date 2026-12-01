@@ -1,0 +1,45 @@
+{
+  "case_id": "case_03",
+  "arm": "direct",
+  "elapsed_seconds": 1.1082,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 413,
+        "completion_tokens": 104,
+        "total_tokens": 517,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 285
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.1058
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 3, \"description\": \"当目标位于索引 0 时，index 为 0，表达式的布尔判断把它当成假，因此返回 -1；这违反 README 中“索引 0 有效”的约定。应改为 `return index`，或显式判断 `index >= 0`。\"}], \"limitations\": [\"没有执行代码或测试，结论仅基于逐行静态对照 README 约定。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 3,
+        "description": "当目标位于索引 0 时，index 为 0，表达式的布尔判断把它当成假，因此返回 -1；这违反 README 中“索引 0 有效”的约定。应改为 `return index`，或显式判断 `index >= 0`。"
+      }
+    ],
+    "limitations": [
+      "没有执行代码或测试，结论仅基于逐行静态对照 README 约定。"
+    ]
+  }
+}

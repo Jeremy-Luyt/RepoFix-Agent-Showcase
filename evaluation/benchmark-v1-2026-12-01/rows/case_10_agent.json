@@ -1,0 +1,98 @@
+{
+  "case_id": "case_10",
+  "arm": "agent",
+  "elapsed_seconds": 2.3809,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 50,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6434
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1077,
+        "completion_tokens": 67,
+        "total_tokens": 1144,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 181
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6824
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1321,
+        "completion_tokens": 121,
+        "total_tokens": 1442,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 297
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.0503
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"输入任意列表（如 [3,1,2]）时，items.sort() 会原地排序并直接返回原列表，违反 README 中「返回排序副本且不修改输入列表」的约定：调用后调用方的原始列表被改变，返回的也不是副本。修复：改为 return sorted(items)。\"}], \"limitations\": [\"仓库仅含 README.md 与 module.py 两个文件，未读取其他代码，也未执行代码或测试，结论基于静态阅读。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_rA6v5QsB3cbdVcN0ZcmG8907",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_BW3g5BaghGLs8blMuaDT8294",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_bnPjqG0OuaYoXaJq1NWJ2272",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "输入任意列表（如 [3,1,2]）时，items.sort() 会原地排序并直接返回原列表，违反 README 中「返回排序副本且不修改输入列表」的约定：调用后调用方的原始列表被改变，返回的也不是副本。修复：改为 return sorted(items)。"
+      }
+    ],
+    "limitations": [
+      "仓库仅含 README.md 与 module.py 两个文件，未读取其他代码，也未执行代码或测试，结论基于静态阅读。"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repofix-agent"
+version = "1.0.0"
+description = "Bounded read-only repository diagnosis agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32.5,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+repofix-agent = "src.cli:main"
+
+[tool.setuptools]
+packages = ["src", "benchmarks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+benchmarks = ["manifest.json", "protocol.md", "fixtures/*/repo/*.py", "fixtures/*/repo/*.md"]

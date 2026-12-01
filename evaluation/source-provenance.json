@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "source_files_sha256": {
+    "src/__init__.py": "81923acf62226016f636e51300542b4aaaee9a6c5b0c7b6da58fe10af64d60bf",
+    "src/__main__.py": "db3ac21f47b503767a66577c1e833eb509316d18ab040e44adcd09609d83b21d",
+    "src/agent.py": "bc1af9c1d4852d677a1c6cc33f951e315d17b8e24819bdd0eb7407318989f111",
+    "src/chat_client.py": "8f958a5583ef388c4ff1120c59aae93dba0023370a3ffebc3b10268c9cf89819",
+    "src/cli.py": "c16070ac0edc157dec7139a832ae4002ce1f6df2c065d7d0ceb8ffedd1d1b3d4",
+    "src/config.py": "046396dcb9e85c2939532dc39e9d3d3b2b433abdfd9916267c144793f8c5046d",
+    "src/demo.py": "9f091f3eff13ceeea7c95c5d81377c3639e888c161bcbb887f0c65acfeb4d2dd",
+    "src/file_inspector.py": "858768acadaa7f7d73766b4ef2ecd979ce852dc95126de2518e6949c3620f058",
+    "src/llm_client.py": "39ecb2afb6277b38954664a46c144f059c1fa9090f2b9ea94688d700e09bc842",
+    "src/repository_tools.py": "d18bdcdab9ee1b556214a6810c91b3439297ec9317ce662a6e7ac870d7738126",
+    "src/response_parser.py": "a91cd2001e3183a676ca6248e10c81f12b133cada0f33cfae946fb6dcc9c7d8e",
+    "src/security.py": "b7811109e5112ae0624cb9e6a2343e0dc7e8cffb49779f3af59cae82d1c5776c",
+    "src/tool_dispatcher.py": "f6848cb9ba8a06eae818206fcb43e8eb8fefbdc2dfd89602fe83910317f097ea",
+    "src/tool_runner.py": "e3861c833f4e46294d59b38aabc1e226cd784732e012c244f932f7a79426fa8c"
+  },
+  "note": "Public showcase is a curated current snapshot with no original Git history. Frozen benchmark references the prior development commit as metadata; the exact evaluated Agent source is included here and these hashes match it. Benchmark results were not rerun for publication."
+}

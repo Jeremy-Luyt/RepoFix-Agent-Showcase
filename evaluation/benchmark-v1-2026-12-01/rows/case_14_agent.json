@@ -1,0 +1,98 @@
+{
+  "case_id": "case_14",
+  "arm": "agent",
+  "elapsed_seconds": 3.481,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 43,
+        "total_tokens": 999,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8091
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 67,
+        "total_tokens": 1134,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 171
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.9715
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1326,
+        "completion_tokens": 187,
+        "total_tokens": 1513,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 302
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.6922
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"当输入 price=100、fraction=0.1 时，预期返回四舍五入到两位小数的数值 90.0，实际返回 int(...) 得到的整数 90，既未四舍五入到两位小数，返回类型也不是数值；fraction=0.5、price=99 时还得到 49，截断了 49.5 的小数部分。修复：用 round(price*(1-fraction), 2) 返回浮点数，不使用 int 截断。\"}], \"limitations\": [\"README 仅用一行文字描述约定，未给出边界输入样例或舍入规则（如银行家舍入）的具体说明；我只读取了 README.md 与 module.py，未执行任何代码或测试，以上缺陷均为静态阅读推断。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_2DBmNVKS0cmlVbICNmm57644",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_zjIh33POLueGmTdCk3Yj8811",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_riq6r5aIZKStmmikPoyh6556",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "当输入 price=100、fraction=0.1 时，预期返回四舍五入到两位小数的数值 90.0，实际返回 int(...) 得到的整数 90，既未四舍五入到两位小数，返回类型也不是数值；fraction=0.5、price=99 时还得到 49，截断了 49.5 的小数部分。修复：用 round(price*(1-fraction), 2) 返回浮点数，不使用 int 截断。"
+      }
+    ],
+    "limitations": [
+      "README 仅用一行文字描述约定，未给出边界输入样例或舍入规则（如银行家舍入）的具体说明；我只读取了 README.md 与 module.py，未执行任何代码或测试，以上缺陷均为静态阅读推断。"
+    ]
+  }
+}

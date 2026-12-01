@@ -1,0 +1,99 @@
+{
+  "case_id": "case_17",
+  "arm": "agent",
+  "elapsed_seconds": 3.0116,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 47,
+        "total_tokens": 1003,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6118
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1070,
+        "completion_tokens": 67,
+        "total_tokens": 1137,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 174
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8066
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1321,
+        "completion_tokens": 170,
+        "total_tokens": 1491,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 297
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.587
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"输入 root=\\\"/data/root\\\"、candidate=\\\"/data/rootx\\\"（同前缀兄弟路径）时返回 True，违反 README 的“接受根本身或后代，绝不接受共享前缀的兄弟路径”。startswith 只比较字符串前缀，不校验路径边界；应改为 candidate == root or candidate.startswith(root.rstrip('/') + '/')。\"}], \"limitations\": [\"仅读取 README.md 与 module.py 共 4 行内容，仓库中无其他文件；未执行代码或测试，复现结论基于契约推理。\", \"未验证 root 为 \\\"/\\\" 等边界情况，以及 README 未规定的其他输入（相对路径、含点段路径）。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_AN4SxecoCz51HenwmAhA3028",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_wMKJJM849IDCq8FsJC422090",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_SRTKN0S0YDN9VoxoSZVv9848",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "输入 root=\"/data/root\"、candidate=\"/data/rootx\"（同前缀兄弟路径）时返回 True，违反 README 的“接受根本身或后代，绝不接受共享前缀的兄弟路径”。startswith 只比较字符串前缀，不校验路径边界；应改为 candidate == root or candidate.startswith(root.rstrip('/') + '/')。"
+      }
+    ],
+    "limitations": [
+      "仅读取 README.md 与 module.py 共 4 行内容，仓库中无其他文件；未执行代码或测试，复现结论基于契约推理。",
+      "未验证 root 为 \"/\" 等边界情况，以及 README 未规定的其他输入（相对路径、含点段路径）。"
+    ]
+  }
+}

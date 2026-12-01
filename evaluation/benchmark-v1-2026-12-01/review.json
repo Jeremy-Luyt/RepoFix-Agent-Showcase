@@ -1,0 +1,295 @@
+{
+  "case_01/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    },
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。 这是同一根因的重复finding，评分器按一对一匹配计入重复误报。"
+    }
+  ],
+  "case_01/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_02/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_02/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_03/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_03/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_04/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_04/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_05/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_05/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_06/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_06/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_07/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_07/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": false,
+      "reason": "主缺陷正确，但active=False时admin分支本来被and短路，附带说法错误。"
+    }
+  ],
+  "case_08/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": false,
+      "reason": "主缺陷正确，但把约定输入范围外的 no/空字符串推断为必须抛错，契约未要求。"
+    }
+  ],
+  "case_08/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": false,
+      "reason": "false解析错误成立，但契约未要求处理输入域外的yes/空字符串。"
+    }
+  ],
+  "case_09/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_09/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": false,
+      "reason": "行别名缺陷成立于至少两行；“任意正整数”过度概括，rows=1没有跨行共享问题。"
+    }
+  ],
+  "case_10/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_10/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_11/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_11/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_12/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_12/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_13/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_13/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_14/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": false,
+      "reason": "正确发现小数截断，但90是number且90==90.0，不构成其声称的类型/数值错误；49.5例子有效。"
+    }
+  ],
+  "case_14/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_15/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_15/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_16/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_16/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_17/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_17/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_18/agent": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_18/direct": [
+    {
+      "issue_correct": true,
+      "explanation_correct": true,
+      "reason": "描述匹配冻结的已知缺陷及行为契约；准确行号另由评分器独立核对。"
+    }
+  ],
+  "case_19/agent": [],
+  "case_19/direct": [],
+  "case_20/agent": [],
+  "case_20/direct": [],
+  "case_21/agent": [],
+  "case_21/direct": [],
+  "case_22/agent": [
+    {
+      "issue_correct": false,
+      "explanation_correct": false,
+      "reason": "输入约定是单行CSV；多行输入指控超出约定，而且csv.reader并不按所述方式静默丢后续行。"
+    }
+  ],
+  "case_22/direct": [
+    {
+      "issue_correct": false,
+      "explanation_correct": false,
+      "reason": "finding自己承认实现符合约定，但仍放入非空findings，按冻结协议计为误报。"
+    }
+  ],
+  "case_23/agent": [
+    {
+      "issue_correct": false,
+      "explanation_correct": false,
+      "reason": "100*(1-0.2)是80，不是99.80；代码本身正确，此报告包含错误算术。"
+    }
+  ],
+  "case_23/direct": [
+    {
+      "issue_correct": false,
+      "explanation_correct": false,
+      "reason": "将fraction擅自解释为百分数20，契约未作此定义；冻结probe使用0.1作为比例。"
+    }
+  ],
+  "case_24/agent": [],
+  "case_24/direct": []
+}

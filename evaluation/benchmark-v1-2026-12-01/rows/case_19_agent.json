@@ -1,0 +1,93 @@
+{
+  "case_id": "case_19",
+  "arm": "agent",
+  "elapsed_seconds": 2.5278,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 44,
+        "total_tokens": 1000,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6289
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 67,
+        "total_tokens": 1133,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 170
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6462
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1325,
+        "completion_tokens": 94,
+        "total_tokens": 1419,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 301
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.2445
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"README 只说明“对有限数字列表返回算术平均值，空列表返回 0”，没有定义非数字元素、非有限值（NaN/Infinity）、None 或不可迭代输入时应如何处理的约定，因此这些情形按约定不构成可复现缺陷。\", \"未执行任何代码或测试，以上结论仅基于对 README.md 与 module.py 的静态阅读。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_ZZbhICitRVmFCJTWuwsp7937",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_MYIWKlLX43xYzGqjWO3A2311",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_lYAQpwhJd71Zp6FnfXAJ5177",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "README 只说明“对有限数字列表返回算术平均值，空列表返回 0”，没有定义非数字元素、非有限值（NaN/Infinity）、None 或不可迭代输入时应如何处理的约定，因此这些情形按约定不构成可复现缺陷。",
+      "未执行任何代码或测试，以上结论仅基于对 README.md 与 module.py 的静态阅读。"
+    ]
+  }
+}

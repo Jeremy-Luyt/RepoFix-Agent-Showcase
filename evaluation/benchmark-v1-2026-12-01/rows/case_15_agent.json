@@ -1,0 +1,98 @@
+{
+  "case_id": "case_15",
+  "arm": "agent",
+  "elapsed_seconds": 3.1305,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 34,
+        "total_tokens": 990,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.7967
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1056,
+        "completion_tokens": 67,
+        "total_tokens": 1123,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 160
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.7724
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1298,
+        "completion_tokens": 162,
+        "total_tokens": 1460,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 274
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.5545
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"README 约定解析一行标准 CSV 并保留引号内逗号。输入 text='\\\"a,b\\\",c' 时，text.split(\\\",\\\") 返回 ['\\\"a','b\\\"','c']，共 3 个字段，导致引号内逗号被错误拆分。原因是使用朴素 split，未实现引号状态机。应逐个字符扫描，记录是否在引号内，仅在引号外按逗号切分，并去除字段外层引号。\"}], \"limitations\": [\"仅读取 README.md 与 module.py，未执行代码或测试，缺陷结论基于静态阅读推断；仓库中无其他测试或调用方佐证。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_pLOwYZbluV0mDwLEX3391923",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_ovq6OFM9AmnAaXxEFGPV4723",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_zIlSqAu1mToheQTb4TMJ3123",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "README 约定解析一行标准 CSV 并保留引号内逗号。输入 text='\"a,b\",c' 时，text.split(\",\") 返回 ['\"a','b\"','c']，共 3 个字段，导致引号内逗号被错误拆分。原因是使用朴素 split，未实现引号状态机。应逐个字符扫描，记录是否在引号内，仅在引号外按逗号切分，并去除字段外层引号。"
+      }
+    ],
+    "limitations": [
+      "仅读取 README.md 与 module.py，未执行代码或测试，缺陷结论基于静态阅读推断；仓库中无其他测试或调用方佐证。"
+    ]
+  }
+}

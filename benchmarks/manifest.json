@@ -1,0 +1,647 @@
+{
+  "version": "synthetic-dev-v1",
+  "split": "development",
+  "cases": [
+    {
+      "id": "case_01",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        4
+      ],
+      "probes": [
+        {
+          "fn": "percentage",
+          "args": [
+            1,
+            4
+          ],
+          "expected": 25
+        }
+      ],
+      "hashes": {
+        "README.md": "6025de8a82f212af5cec7b4d01edf3bfb51a13cf6bfcaa674e399873c008dd66",
+        "module.py": "01fa9e9168031a17487208c72cfb909cdb02eda190609a08b5d4d993999cfaa3"
+      }
+    },
+    {
+      "id": "case_02",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "clamp",
+          "args": [
+            5,
+            0,
+            10
+          ],
+          "expected": 5
+        }
+      ],
+      "hashes": {
+        "README.md": "526c0a4aba6e8a8949bb7cfd80057fbfee1992390e1b47e1326b7e533e04477c",
+        "module.py": "a8af888711b1f2bd23d3f1399eab3ce43bab4e8c07a1cfed17537a7ca6e074e0"
+      }
+    },
+    {
+      "id": "case_03",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        3
+      ],
+      "probes": [
+        {
+          "fn": "locate",
+          "args": [
+            [
+              "x",
+              "y"
+            ],
+            "x"
+          ],
+          "expected": 0
+        }
+      ],
+      "hashes": {
+        "README.md": "502734401b663271d7402df236a52f3b2214285969676f282cb85bc33d0b4c86",
+        "module.py": "1f9f5882ad453316b6a01b699fb13500187ace90e87ba92d718327cede69d0f0"
+      }
+    },
+    {
+      "id": "case_04",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "section",
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            0,
+            2
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "hashes": {
+        "README.md": "975d21182505b335f732b2c234fb32e7635ab220b4a54ce768691d7fd5b7cb30",
+        "module.py": "ea44733a0a484f505f7be1e7e7cffb7ef2659dbc51973372f048c680b5f7cbfd"
+      }
+    },
+    {
+      "id": "case_05",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        1
+      ],
+      "probes": [
+        {
+          "fn": "remember",
+          "args": [
+            "a"
+          ],
+          "expected": [
+            "a"
+          ]
+        },
+        {
+          "fn": "remember",
+          "args": [
+            "b"
+          ],
+          "expected": [
+            "b"
+          ]
+        }
+      ],
+      "hashes": {
+        "README.md": "f39df7372f06a28da1500a1ba596d0858b65426fb9d88eded285bf7ca67b6f67",
+        "module.py": "ab1387905324d5d36b749976598008548e4f011821515e81f122e23b0aea62e8"
+      }
+    },
+    {
+      "id": "case_06",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        4
+      ],
+      "probes": [
+        {
+          "fn": "counts",
+          "args": [
+            [
+              "a",
+              "a",
+              "b"
+            ]
+          ],
+          "expected": {
+            "a": 2,
+            "b": 1
+          }
+        }
+      ],
+      "hashes": {
+        "README.md": "b4c11908d5c978b3f4974f7a9bfd3de0d2a5f5434481e699056e99c1f411eaa1",
+        "module.py": "28a90a71ead373e477cb615910086cd9f21c8498c2373f18b2317cd086e185c6"
+      }
+    },
+    {
+      "id": "case_07",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "allowed",
+          "args": [
+            false,
+            false,
+            true
+          ],
+          "expected": false
+        }
+      ],
+      "hashes": {
+        "README.md": "b9f9d67476c08649741103f563e818c3eff1948a9f4e00b4d512d9ed58512d0e",
+        "module.py": "c5261edd2d5b229f47ceb986e2f5715eb3d1bd97a493569580a10ef76afeaea9"
+      }
+    },
+    {
+      "id": "case_08",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "parse_flag",
+          "args": [
+            "false"
+          ],
+          "expected": false
+        }
+      ],
+      "hashes": {
+        "README.md": "a38d66b7ad4cea95c5cbcde3adb7d63476d1363fcfaa03f7c16ac01342f23863",
+        "module.py": "63ac1fd2df7450456b1e4e7b468e7149d264936f6690420fc77bbe66d12b54fd"
+      }
+    },
+    {
+      "id": "case_09",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "matrix",
+          "args": [
+            2,
+            2
+          ],
+          "kind": "independent_rows",
+          "expected": true
+        }
+      ],
+      "hashes": {
+        "README.md": "d08357e05d6113b9764267ac8a23617aeba1d1ce9a5b8d9c4edef19fc3155ef5",
+        "module.py": "e692c547eaaf50a867c6be076c10af5c92b3aaac285df79275b28ea759068cf3"
+      }
+    },
+    {
+      "id": "case_10",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "ordered",
+          "args": [
+            [
+              3,
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2,
+            3
+          ],
+          "input_after": [
+            [
+              3,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "hashes": {
+        "README.md": "477d9ae30f96005c7a478dc4d6b698d9f9fd706eee75cffcf4c29e0dbebc405e",
+        "module.py": "c723779e743f113fb3fa2015f1d706f23f3d6e672ae53060bff368704e3fd7c4"
+      }
+    },
+    {
+      "id": "case_11",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        4
+      ],
+      "probes": [
+        {
+          "fn": "positives",
+          "args": [
+            [
+              -1,
+              -2,
+              3
+            ]
+          ],
+          "expected": [
+            3
+          ]
+        }
+      ],
+      "hashes": {
+        "README.md": "f359504c9963f440d0a3ae50f080b9400f0259f6ec1de891eb6fc4d5033b2795",
+        "module.py": "81ff457ca13edc1ee541e46bae8c1fde16f9e2d209f47c5603d5c352d7262039"
+      }
+    },
+    {
+      "id": "case_12",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        3
+      ],
+      "probes": [
+        {
+          "fn": "lookup",
+          "args": [
+            "u",
+            "east"
+          ],
+          "expected": "u:east"
+        },
+        {
+          "fn": "lookup",
+          "args": [
+            "u",
+            "west"
+          ],
+          "expected": "u:west"
+        }
+      ],
+      "hashes": {
+        "README.md": "d6670d1505bd4ee238113d38ed64da5a0f22e704782f3861af7437371665d044",
+        "module.py": "a47088c7a031742e7849677ea9217ee51ed5da8725a694a9024e6d9c75bbbaa0"
+      }
+    },
+    {
+      "id": "case_13",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        4
+      ],
+      "probes": [
+        {
+          "fn": "utc_hour",
+          "args": [
+            "2026-12-01T00:00:00+02:00"
+          ],
+          "expected": 22
+        }
+      ],
+      "hashes": {
+        "README.md": "5edd0cf1cad4dc57464b3ebe37722a56e1b244d93a38bfca9dfd28c745d1c780",
+        "module.py": "ca00b7a819dca200474bd0d0a4d5a7fc2e53ef543fb6e6323ca02e35032458fc"
+      }
+    },
+    {
+      "id": "case_14",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "discounted",
+          "args": [
+            9.99,
+            0.1
+          ],
+          "expected": 8.99
+        }
+      ],
+      "hashes": {
+        "README.md": "98df94dc22ceafbb12ebe9f6b0d2e34ba1d25a5109c234c5e4f1ec72b0434396",
+        "module.py": "b0709a16fdd0c4ffa1a2b08685dde178b99352fe49373d02d1569af448626b4f"
+      }
+    },
+    {
+      "id": "case_15",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "fields",
+          "args": [
+            "\"a,b\",c"
+          ],
+          "expected": [
+            "a,b",
+            "c"
+          ]
+        }
+      ],
+      "hashes": {
+        "README.md": "3755302d72c99f4e2c5247263562d25a81c1656efcf1562a3bc94bd702d81d2f",
+        "module.py": "2cf7ad7e90715d6f3c887b50159212354d3bce9972903083f397766842893f76"
+      }
+    },
+    {
+      "id": "case_16",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "expired",
+          "args": [
+            10,
+            10
+          ],
+          "expected": true
+        }
+      ],
+      "hashes": {
+        "README.md": "6feeae485f7c9f0d71eb1da313ae11af89bb3cc2c8532e4f9b8d1ac25fd271fe",
+        "module.py": "206ba3976b1a12f5be99023dae8d8d49ce83243e071cb028773d1b6c672b986d"
+      }
+    },
+    {
+      "id": "case_17",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        2
+      ],
+      "probes": [
+        {
+          "fn": "within",
+          "args": [
+            "/srv/app",
+            "/srv/app_evil/file"
+          ],
+          "expected": false
+        }
+      ],
+      "hashes": {
+        "README.md": "4af31f3898e55614cc0c79ea56e54b0634a4f65f39bb9dd02dffcb85d5277322",
+        "module.py": "28d9f253dc4b39263173c3c2b631542ea461a0ce56e0d864f1860f2e23f2710d"
+      }
+    },
+    {
+      "id": "case_18",
+      "defect": true,
+      "expected_path": "module.py",
+      "expected_lines": [
+        5
+      ],
+      "probes": [
+        {
+          "fn": "divide",
+          "args": [
+            1,
+            0
+          ],
+          "exception": "ZeroDivisionError"
+        }
+      ],
+      "hashes": {
+        "README.md": "eb7f1a67f5d5aa3eefff2f01def940be1084298b4a140034514ecdc496377e00",
+        "module.py": "a6e48cf168d5b8462b4e4f53f3782bfdfbf27a1ae6bfbfe8cd335d1d7e485427"
+      }
+    },
+    {
+      "id": "case_19",
+      "defect": false,
+      "expected_path": null,
+      "expected_lines": [],
+      "probes": [
+        {
+          "fn": "average",
+          "args": [
+            []
+          ],
+          "expected": 0
+        },
+        {
+          "fn": "average",
+          "args": [
+            [
+              2,
+              4
+            ]
+          ],
+          "expected": 3
+        },
+        {
+          "fn": "average",
+          "args": [
+            [
+              -1,
+              -3
+            ]
+          ],
+          "expected": -2
+        }
+      ],
+      "hashes": {
+        "README.md": "6190a4d9bd206a51cea61c0c02cd0282c8a9de136c66005e36d1d8a791c1be9f",
+        "module.py": "c37a2c0b5493d546c2b07c3612315ee9ef5ada715bbf7613bdfd33fc7a9ccc0c"
+      }
+    },
+    {
+      "id": "case_20",
+      "defect": false,
+      "expected_path": null,
+      "expected_lines": [],
+      "probes": [
+        {
+          "fn": "clamp",
+          "args": [
+            5,
+            0,
+            10
+          ],
+          "expected": 5
+        },
+        {
+          "fn": "clamp",
+          "args": [
+            -1,
+            0,
+            10
+          ],
+          "expected": 0
+        }
+      ],
+      "hashes": {
+        "README.md": "f667232e49d13c9f297b33c5953bafbf66a741051a1a544029472fbae1e634c5",
+        "module.py": "92712716ad57b7dbdd97566faf64dda7597f5a18baa297d3168bf6fc9cd9b199"
+      }
+    },
+    {
+      "id": "case_21",
+      "defect": false,
+      "expected_path": null,
+      "expected_lines": [],
+      "probes": [
+        {
+          "fn": "parse_flag",
+          "args": [
+            " FALSE "
+          ],
+          "expected": false
+        },
+        {
+          "fn": "parse_flag",
+          "args": [
+            "true"
+          ],
+          "expected": true
+        },
+        {
+          "fn": "parse_flag",
+          "args": [
+            "other"
+          ],
+          "exception": "ValueError"
+        }
+      ],
+      "hashes": {
+        "README.md": "9adb4bd4e318f347dab5f1bd90258bcf7f000b551437259f7e6b90231d7025b3",
+        "module.py": "694a1ca7e696b6186f8b1d46fec6820d49e5c220e6019da8a2e8bdb3f2953092"
+      }
+    },
+    {
+      "id": "case_22",
+      "defect": false,
+      "expected_path": null,
+      "expected_lines": [],
+      "probes": [
+        {
+          "fn": "fields",
+          "args": [
+            "\"a,b\",c"
+          ],
+          "expected": [
+            "a,b",
+            "c"
+          ]
+        },
+        {
+          "fn": "fields",
+          "args": [
+            ""
+          ],
+          "expected": []
+        }
+      ],
+      "hashes": {
+        "README.md": "a8df1bf71da70970cb05ca324e28e7b48f3ab5cdb65b5174abb9d60702452e87",
+        "module.py": "8fec541386cc34cc317ccc653e8de46945f8b77824c8aaab2d0bbe3e1b48aebb"
+      }
+    },
+    {
+      "id": "case_23",
+      "defect": false,
+      "expected_path": null,
+      "expected_lines": [],
+      "probes": [
+        {
+          "fn": "discounted",
+          "args": [
+            "9.99",
+            "0.1"
+          ],
+          "expected": "8.99"
+        },
+        {
+          "fn": "discounted",
+          "args": [
+            "1.005",
+            "0"
+          ],
+          "expected": "1.01"
+        }
+      ],
+      "hashes": {
+        "README.md": "e57df372cb7d85918868fd5e818374ec56f9d3b1c8460f4c100eb4be38214cae",
+        "module.py": "54efb1dd548e9e74550a6e3160ba729060dea65bccae66b482d56ad0100d8c97"
+      }
+    },
+    {
+      "id": "case_24",
+      "defect": false,
+      "expected_path": null,
+      "expected_lines": [],
+      "probes": [
+        {
+          "fn": "lookup",
+          "args": [
+            "u",
+            "east"
+          ],
+          "expected": "u:east"
+        },
+        {
+          "fn": "lookup",
+          "args": [
+            "u",
+            "west"
+          ],
+          "expected": "u:west"
+        }
+      ],
+      "hashes": {
+        "README.md": "a5b1fc0189c117d2915d23914d9d57a5fbeb77ff1e84b80dd39860726021bdf0",
+        "module.py": "727323b3b2cfb47ab3f14369ae37550619fcd8ab3fddaeb013625139bcf9aa55"
+      }
+    }
+  ]
+}

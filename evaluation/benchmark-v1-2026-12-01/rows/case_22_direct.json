@@ -1,0 +1,46 @@
+{
+  "case_id": "case_22",
+  "arm": "direct",
+  "elapsed_seconds": 1.7088,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 400,
+        "completion_tokens": 180,
+        "total_tokens": 580,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 272
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.7074
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"README 约定空文本返回空列表，但输入空字符串时 csv.reader 返回的是 [] 行，next 得到 []，该结果碰巧符合约定；真正缺陷是空文本行为未被显式处理，不过在 Python 中结果正确。经对照，当前实现与约定一致，无缺陷。\"}], \"limitations\": [\"仅根据 README：解析一行标准 CSV，空文本返回空列表；module.py 的 fields('') 返回 next(csv.reader(['']))，即 []，符合约定；非空单行也由 csv.reader 解析。未执行代码或测试，结论来自静态对照。\", \"若输入含换行或非标准 CSV，csv.reader 的行为未在 README 约定范围内，未列为缺陷。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "README 约定空文本返回空列表，但输入空字符串时 csv.reader 返回的是 [] 行，next 得到 []，该结果碰巧符合约定；真正缺陷是空文本行为未被显式处理，不过在 Python 中结果正确。经对照，当前实现与约定一致，无缺陷。"
+      }
+    ],
+    "limitations": [
+      "仅根据 README：解析一行标准 CSV，空文本返回空列表；module.py 的 fields('') 返回 next(csv.reader(['']))，即 []，符合约定；非空单行也由 csv.reader 解析。未执行代码或测试，结论来自静态对照。",
+      "若输入含换行或非标准 CSV，csv.reader 的行为未在 README 约定范围内，未列为缺陷。"
+    ]
+  }
+}

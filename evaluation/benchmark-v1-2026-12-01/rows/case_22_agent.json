@@ -1,0 +1,100 @@
+{
+  "case_id": "case_22",
+  "arm": "agent",
+  "elapsed_seconds": 3.819,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 50,
+        "total_tokens": 1006,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.017
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1073,
+        "completion_tokens": 67,
+        "total_tokens": 1140,
+        "prompt_tokens_details": {
+          "cached_tokens": 896
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 177
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.5634
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1328,
+        "completion_tokens": 244,
+        "total_tokens": 1572,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 304
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 2.232
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"README 约定空文本返回空列表，但 fields(\\\"\\\") 时 csv.reader 对空行产生 []，next() 返回空列表？实际验证不了（未执行）。更关键：text 含换行符时 csv.reader 只解析首行，返回部分字段并静默丢弃后续行，违反“解析一行标准 CSV 行”约定；应改用 splitlines 校验或整体解析并校验行数。\"}], \"limitations\": [\"仅读取 README.md 与 module.py 两个文件，未执行任何代码或测试，因此缺陷为静态推断而非运行复现。\", \"README 只规定“解析一行标准 CSV、空文本返回空列表”，对多行输入、末尾换行、引号内换行等边界未作明确约定；据此无法确定多行输入应报错还是拼接，故不确定项未写入 findings。\", \"空文本路径（csv.reader 对 \\\"\\\" 返回空迭代器中的空列表）在静态分析下看似符合约定，但因未执行无法确证，未报告。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_X1derun9XKuIDy5z9H507887",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_EUZf5Ag9N11Qzmns0Wo22763",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_keE7ZFpsgcqR0uLu0a3I5733",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "README 约定空文本返回空列表，但 fields(\"\") 时 csv.reader 对空行产生 []，next() 返回空列表？实际验证不了（未执行）。更关键：text 含换行符时 csv.reader 只解析首行，返回部分字段并静默丢弃后续行，违反“解析一行标准 CSV 行”约定；应改用 splitlines 校验或整体解析并校验行数。"
+      }
+    ],
+    "limitations": [
+      "仅读取 README.md 与 module.py 两个文件，未执行任何代码或测试，因此缺陷为静态推断而非运行复现。",
+      "README 只规定“解析一行标准 CSV、空文本返回空列表”，对多行输入、末尾换行、引号内换行等边界未作明确约定；据此无法确定多行输入应报错还是拼接，故不确定项未写入 findings。",
+      "空文本路径（csv.reader 对 \"\" 返回空迭代器中的空列表）在静态分析下看似符合约定，但因未执行无法确证，未报告。"
+    ]
+  }
+}

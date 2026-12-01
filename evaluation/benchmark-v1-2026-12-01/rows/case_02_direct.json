@@ -1,0 +1,45 @@
+{
+  "case_id": "case_02",
+  "arm": "direct",
+  "elapsed_seconds": 1.2508,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 400,
+        "completion_tokens": 142,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 272
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.2475
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"输入 low<=high 时结果与约定不符：clamp(5,0,10) 返回 0（应返回 5），clamp(-3,0,10) 返回 0（正确但靠巧合）。原因是把 min/max 参数写反：外层应取 min(high, …)、内层应取 max(low, value)，即 return min(high, max(low, value))。\"}], \"limitations\": [\"未执行代码或测试，结论由 README 约定的闭区间夹取语义与第2行表达式静态对照推得。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "输入 low<=high 时结果与约定不符：clamp(5,0,10) 返回 0（应返回 5），clamp(-3,0,10) 返回 0（正确但靠巧合）。原因是把 min/max 参数写反：外层应取 min(high, …)、内层应取 max(low, value)，即 return min(high, max(low, value))。"
+      }
+    ],
+    "limitations": [
+      "未执行代码或测试，结论由 README 约定的闭区间夹取语义与第2行表达式静态对照推得。"
+    ]
+  }
+}

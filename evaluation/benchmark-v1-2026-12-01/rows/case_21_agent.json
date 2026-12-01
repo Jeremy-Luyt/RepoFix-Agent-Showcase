@@ -1,0 +1,93 @@
+{
+  "case_id": "case_21",
+  "arm": "agent",
+  "elapsed_seconds": 2.3919,
+  "status": "completed",
+  "tool_calls": 3,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 90,
+        "total_tokens": 1046,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8173
+    },
+    {
+      "request_number": 2,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1212,
+        "completion_tokens": 55,
+        "total_tokens": 1267,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 188
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.6803
+    },
+    {
+      "request_number": 3,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 1394,
+        "completion_tokens": 76,
+        "total_tokens": 1470,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 242
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.8868
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"仓库仅包含 README.md 和 module.py 两个文件，均已完整读取，未发现截断。\", \"未执行任何代码或测试，结论仅基于静态阅读；README 未约定非字符串输入（如 None、数字）的行为，因此未将 AttributeError 等情形报告为缺陷。\"]}",
+    "error": null,
+    "model_rounds": 3,
+    "tool_calls": 3,
+    "events": [
+      {
+        "tool_call_id": "call_00_b9e4snCtM5xv6a411T5Y5582",
+        "tool": "list_files",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_01_82a4Wuvh3mQrbEWMvGmR0134",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      },
+      {
+        "tool_call_id": "call_00_aRFZDiBPbwemSWcL6JF94697",
+        "tool": "read_file",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "仓库仅包含 README.md 和 module.py 两个文件，均已完整读取，未发现截断。",
+      "未执行任何代码或测试，结论仅基于静态阅读；README 未约定非字符串输入（如 None、数字）的行为，因此未将 AttributeError 等情形报告为缺陷。"
+    ]
+  }
+}

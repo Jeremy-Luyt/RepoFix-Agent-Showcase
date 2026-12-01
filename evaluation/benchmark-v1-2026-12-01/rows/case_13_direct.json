@@ -1,0 +1,43 @@
+{
+  "case_id": "case_13",
+  "arm": "direct",
+  "elapsed_seconds": 0.949,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 123,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 291
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.9475
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 4, \"description\": \"输入带数字时区偏移的 ISO 时间（如 2024-01-01T23:00:00+09:00）时，fromisoformat 已解析出带时区的 datetime，但代码用 replace(tzinfo=utc) 强改时区而非换算，返回原本地小时 23 而非 UTC 小时 14，违反 README 约定；应改用 astimezone(timezone.utc).hour（或等价换算）。\"}], \"limitations\": []}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 4,
+        "description": "输入带数字时区偏移的 ISO 时间（如 2024-01-01T23:00:00+09:00）时，fromisoformat 已解析出带时区的 datetime，但代码用 replace(tzinfo=utc) 强改时区而非换算，返回原本地小时 23 而非 UTC 小时 14，违反 README 约定；应改用 astimezone(timezone.utc).hour（或等价换算）。"
+      }
+    ],
+    "limitations": []
+  }
+}

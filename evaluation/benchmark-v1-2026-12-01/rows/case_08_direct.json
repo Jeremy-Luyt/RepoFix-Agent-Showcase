@@ -1,0 +1,46 @@
+{
+  "case_id": "case_08",
+  "arm": "direct",
+  "elapsed_seconds": 1.3952,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 391,
+        "completion_tokens": 167,
+        "total_tokens": 558,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 263
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.3936
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"README 约定仅接受忽略大小写的 \\\"true\\\"/\\\"false\\\"，且只有这两个字符串是有效输入；但 bool(value) 对任意非空字符串（包括 \\\"false\\\"、\\\"yes\\\"、非法输入）都返回 True，且空串返回 False，既未忽略大小写判定，也未拒绝非法输入。应显式比较 value.lower() 是否等于 \\\"true\\\"/\\\"false\\\"，非法输入抛错。\"}], \"limitations\": [\"README 未规定非法输入的具体处理方式（抛错类型或返回默认值），修复中的“抛错”为建议，未经验证。\", \"未执行任何代码或测试，行为结论基于 Python 内置 bool 语义推演。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "README 约定仅接受忽略大小写的 \"true\"/\"false\"，且只有这两个字符串是有效输入；但 bool(value) 对任意非空字符串（包括 \"false\"、\"yes\"、非法输入）都返回 True，且空串返回 False，既未忽略大小写判定，也未拒绝非法输入。应显式比较 value.lower() 是否等于 \"true\"/\"false\"，非法输入抛错。"
+      }
+    ],
+    "limitations": [
+      "README 未规定非法输入的具体处理方式（抛错类型或返回默认值），修复中的“抛错”为建议，未经验证。",
+      "未执行任何代码或测试，行为结论基于 Python 内置 bool 语义推演。"
+    ]
+  }
+}

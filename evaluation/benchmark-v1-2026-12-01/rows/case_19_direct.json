@@ -1,0 +1,40 @@
+{
+  "case_id": "case_19",
+  "arm": "direct",
+  "elapsed_seconds": 0.7295,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 57,
+        "total_tokens": 463,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 406
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 0.7279
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [], \"limitations\": [\"README 只约定返回有限数列表的算术平均值或空列表返回 0；module.py 的实现与该约定一致，未发现可复现缺陷。\", \"未执行代码或测试，仅做静态对照。\"]}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [],
+    "limitations": [
+      "README 只约定返回有限数列表的算术平均值或空列表返回 0；module.py 的实现与该约定一致，未发现可复现缺陷。",
+      "未执行代码或测试，仅做静态对照。"
+    ]
+  }
+}

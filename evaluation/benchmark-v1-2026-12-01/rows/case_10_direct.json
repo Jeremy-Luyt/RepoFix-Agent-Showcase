@@ -1,0 +1,43 @@
+{
+  "case_id": "case_10",
+  "arm": "direct",
+  "elapsed_seconds": 1.0867,
+  "status": "completed",
+  "tool_calls": 0,
+  "requests": [
+    {
+      "request_number": 1,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 387,
+        "completion_tokens": 80,
+        "total_tokens": 467,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 259
+      },
+      "model": "deepseek-flash",
+      "elapsed_seconds": 1.0855
+    }
+  ],
+  "report": {
+    "ok": true,
+    "status": "completed",
+    "summary": "{\"findings\": [{\"path\": \"module.py\", \"line\": 2, \"description\": \"README 约定返回排序副本且不修改输入列表；但实现直接调用 items.sort() 原地排序并返回同一列表，任何非空乱序输入都会修改调用方列表，违反行为约定。应改为 return sorted(items)，以生成副本而不改动入参。\"}], \"limitations\": []}",
+    "tool_calls": 0,
+    "events": []
+  },
+  "parse_ok": true,
+  "prediction": {
+    "findings": [
+      {
+        "path": "module.py",
+        "line": 2,
+        "description": "README 约定返回排序副本且不修改输入列表；但实现直接调用 items.sort() 原地排序并返回同一列表，任何非空乱序输入都会修改调用方列表，违反行为约定。应改为 return sorted(items)，以生成副本而不改动入参。"
+      }
+    ],
+    "limitations": []
+  }
+}
